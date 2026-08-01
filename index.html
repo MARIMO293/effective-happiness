@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Question</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#141E30,#243B55);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    width:90%;
+    max-width:500px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 30px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.yes{
+    background:#00c853;
+    color:white;
+}
+
+.no{
+    background:#ff1744;
+    color:white;
+}
+
+.progress{
+    width:100%;
+    height:12px;
+    background:#555;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#00e676;
+    animation:load 3s forwards;
+}
+
+@keyframes load{
+from{width:0%;}
+to{width:100%;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="screen">
+
+<h1>⚠️ Important Question</h1>
+
+<p id="text">Analyzing your personality...</p>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+</div>
+
+<script>
+
+const screen=document.getElementById("screen");
+
+setTimeout(showQuestion,3000);
+
+function showQuestion(){
+
+screen.innerHTML=`
+
+<h1>🤨 Are you gay?</h1>
+
+<button class="yes" onclick="answerYes()">Yes</button>
+
+<button class="no" onclick="answerNo()">No</button>
+
+`;
+
+}
+
+function answerYes(){
+
+screen.innerHTML=`
+
+<h1>😂</h1>
+
+<h2>Thanks for answering honestly.</h2>
+
+<p style="margin-top:20px">
+This website was made just to prank you.
+</p>
+
+<h3 style="margin-top:20px">🤣 Have a nice day!</h3>
+
+`;
+
+}
+
+function answerNo(){
+
+screen.innerHTML=`
+
+<h1>🔍 Verifying answer...</h1>
+
+<div class="progress">
+
+<div class="bar" style="animation:load 2s forwards;"></div>
+
+</div>
+
+`;
+
+setTimeout(secondChance,2000);
+
+}
+
+function secondChance(){
+
+screen.innerHTML=`
+
+<h1>❌ Error!</h1>
+
+<p>Your answer looks suspicious.</p>
+
+<p style="margin-top:10px">Please answer again. 😂</p>
+
+<br>
+
+<button class="yes" onclick="finalPrank()">Yes</button>
+
+<button class="no" onclick="finalPrank()">Definitely Yes 🤣</button>
+
+`;
+
+}
+
+function finalPrank(){
+
+document.body.style.background="linear-gradient(135deg,#ff512f,#dd2476)";
+
+screen.innerHTML=`
+
+<h1>🤣 GOTCHA!</h1>
+
+<h2>You just got pranked.</h2>
+
+<p style="margin-top:20px">
+There was never a correct answer.
+</p>
+
+<h2 style="margin-top:20px">😂😂😂</h2>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
